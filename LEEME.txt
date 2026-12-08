@@ -1,0 +1,15 @@
+CÓMO PUBLICAR EN GITHUB PAGES
+1. Crea un repositorio nuevo en GitHub (por ejemplo: taller-ia-copan).
+2. Sube TODO el contenido de esta carpeta: index.html, la carpeta assets y .nojekyll.
+3. Ve a Settings > Pages. En "Source" elige "Deploy from a branch", rama main, carpeta /(root). Guarda.
+4. En uno o dos minutos tu sitio estará en: https://TU-USUARIO.github.io/NOMBRE-DEL-REPOSITORIO/
+
+CÓMO AGREGAR EL LINK DE CADA MES
+1. En GitHub abre index.html y toca el lápiz (Edit).
+2. Busca "ENLACES DE EVIDENCIAS" casi al final del archivo.
+3. Pega el link de la carpeta entre las comillas del mes, por ejemplo:
+   { mes: "Octubre", link: "https://drive.google.com/..." },
+4. Toca "Commit changes". El botón del mes se activa solo.
+
+IMPORTANTE: el sitio de GitHub Pages es público. Comparte las carpetas de Drive con "cualquiera con el enlace"
+solo si las familias autorizaron mostrar fotos o trabajos de sus hijos.

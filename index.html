@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de IA · After School </title>
+<meta name="description" content="Taller de Inteligencia Artificial de After School: objetivo del curso, lo que hemos aprendido y evidencias por mes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --morado:#68247F;
+  --morado-oscuro:#4A1860;
+  --lila:#B299CC;
+  --lila-claro:#F3EDF8;
+  --naranja:#F6A21E;
+  --naranja-claro:#FFF3DC;
+  --rosa:#EC2688;
+  --verde:#2A9D00;
+  --cian:#0089B3;
+  --tinta:#2A1636;
+  --gris:#F7F7F7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.55;font-size:18px}
+h1,h2,h3{font-family:'Fredoka',sans-serif;margin:0;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:var(--morado);color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:8px;top:8px}
+
+/* barra superior */
+.top{background:var(--gris);border-bottom:4px solid var(--naranja)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.top img{height:64px;width:auto;display:block}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:800;color:var(--morado);padding:10px 16px;border-radius:999px;font-size:17px}
+.nav a:hover,.nav a:focus-visible{background:var(--morado);color:#fff}
+
+/* hero */
+.hero{background:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.etiqueta{display:inline-block;background:var(--naranja);color:var(--morado-oscuro);font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:2px;font-size:15px;padding:6px 16px;border-radius:999px;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,68px);color:var(--morado);margin:18px 0 16px}
+.hero h1 span{color:var(--tinta)}
+.hero p{font-size:22px;max-width:560px;margin:0 0 28px}
+.btn{display:inline-block;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;padding:14px 28px;border-radius:999px;border:3px solid var(--morado);transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.btn.primario{background:var(--morado);color:#fff}
+.btn.secundario{background:#fff;color:var(--morado);margin-left:8px}
+.hero .arte{display:flex;justify-content:center}
+.hero .arte img{width:100%;max-width:440px;height:auto}
+.puntos{display:flex;gap:8px;margin-top:30px}
+.puntos i{width:14px;height:14px;border-radius:50%;display:block}
+
+/* secciones */
+section{padding:72px 0}
+.titulo{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.titulo b{display:block;width:12px;height:44px;border-radius:6px;background:var(--naranja)}
+.titulo h2{font-size:clamp(32px,4.5vw,46px);color:var(--morado)}
+.intro{font-size:20px;max-width:760px;margin:0 0 36px}
+
+.objetivo{background:var(--lila-claro)}
+.obj-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.caja{background:#fff;border-radius:24px;padding:30px;border:3px solid var(--lila)}
+.caja h3{font-size:26px;color:var(--morado);margin-bottom:10px}
+.caja p{margin:0 0 12px}
+.caja ul{margin:0;padding-left:22px}
+.caja li{margin-bottom:8px}
+.destacada{background:var(--morado);border-color:var(--morado);color:#fff}
+.destacada h3{color:var(--naranja)}
+
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.paso{background:#fff;border-radius:20px;padding:22px;border-top:8px solid var(--naranja);box-shadow:0 6px 0 rgba(104,36,127,.12)}
+.paso .n{font-family:'Fredoka',sans-serif;font-weight:700;font-size:40px;color:var(--morado);line-height:1}
+.paso h3{font-size:22px;margin:8px 0 6px}
+.paso p{margin:0;font-size:16.5px}
+
+/* aprendizajes */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:24px;padding:28px;background:#fff;border:3px solid var(--lila);position:relative}
+.card .icono{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:var(--naranja)}
+.card:nth-child(3n+2) .icono{background:var(--lila)}
+.card:nth-child(3n) .icono{background:var(--morado)}
+.card:nth-child(3n) .icono svg{stroke:#fff}
+.card .icono svg{width:30px;height:30px;stroke:var(--morado-oscuro);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:24px;color:var(--morado);margin-bottom:8px}
+.card p{margin:0;font-size:17px}
+.semaforo{display:flex;gap:8px;margin-top:12px}
+.semaforo span{font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;color:#fff}
+.s-v{background:var(--verde)}.s-a{background:#8A5A00}.s-r{background:#B8242F}
+
+/* evidencias */
+.evidencias{background:var(--naranja-claro)}
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:104px;text-decoration:none;text-align:center;background:var(--morado);color:#fff;border-radius:22px;border:3px solid var(--morado);font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;padding:14px;box-shadow:0 6px 0 var(--morado-oscuro);transition:transform .12s,box-shadow .12s}
+.mes small{font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;letter-spacing:.5px;color:var(--naranja)}
+.mes:hover,.mes:focus-visible{transform:translateY(3px);box-shadow:0 3px 0 var(--morado-oscuro)}
+.mes.vacio{background:#fff;color:var(--morado);border-style:dashed;border-color:var(--lila);box-shadow:none;cursor:default}
+.mes.vacio small{color:#6b5a78}
+.mes.vacio:hover{transform:none}
+.nota{margin-top:24px;font-size:16px;color:#4a3a56}
+
+/* pie */
+footer{background:var(--morado-oscuro);color:#fff;padding:44px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logos img{height:70px;width:auto;border-radius:14px;background:#fff;padding:6px}
+footer p{margin:0}
+.lema{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;letter-spacing:1px}
+.lema em{font-style:normal;color:var(--naranja);padding:0 6px}
+
+@media (max-width:900px){
+  .hero .wrap,.obj-grid{grid-template-columns:1fr}
+  .pasos{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr 1fr}
+  .meses{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .top img{height:48px}
+  .nav a{padding:8px 12px;font-size:16px}
+  .pasos,.cards{grid-template-columns:1fr}
+  .meses{grid-template-columns:repeat(2,1fr)}
+  .hero p{font-size:19px}
+  .btn.secundario{margin:10px 0 0}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Secciones">
+      <a href="#objetivo">Objetivo</a>
+      <a href="#aprendimos">Lo que aprendimos</a>
+      <a href="#evidencias">Evidencias</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">After School</span>
+        <h1>Taller de <span>Inteligencia Artificial</span></h1>
+        <p>Aprendemos a usar la inteligencia artificial con curiosidad y con cuidado, y creamos un chatbot para ayudar a otros niños a estar seguros en el mundo digital.</p>
+        <a class="btn primario" href="#evidencias">Ver evidencias</a>
+        <a class="btn secundario" href="#objetivo">Conocer el taller</a>
+        <div class="puntos" aria-hidden="true">
+          <i style="background:var(--rosa)"></i><i style="background:var(--naranja)"></i><i style="background:var(--verde)"></i><i style="background:var(--cian)"></i><i style="background:var(--morado)"></i>
+        </div>
+      </div>
+      <div class="arte">
+      </div>
+    </div>
+  </section>
+
+  <section class="objetivo" id="objetivo">
+    <div class="wrap">
+      <div class="titulo"><b></b><h2>Objetivo del curso</h2></div>
+      <p class="intro">Que cada alumno investigue, pregunte y cree. No solo usamos la inteligencia artificial: aprendemos a entenderla y a cuestionarla.</p>
+      <div class="obj-grid">
+        <div class="caja">
+          <h3>¿Qué queremos lograr?</h3>
+          <ul>
+            <li>Entender qué es la inteligencia artificial y para qué sirve.</li>
+            <li>Investigar un tema de seguridad digital: internet, videojuegos, redes sociales, pantallas y iPad.</li>
+            <li>Convertir esa investigación en preguntas y respuestas claras para otros niños.</li>
+            <li>Diseñar el robot que será la cara de su chatbot.</li>
+            <li>Presentar el proyecto a las familias a principios de diciembre.</li>
+          </ul>
+        </div>
+        <div class="caja destacada">
+          <h3>Nuestro proyecto final</h3>
+          <p>Un chatbot sobre seguridad digital hecho por los alumnos. Cada equipo prepara su base de preguntas, respuestas y palabras clave, y el chatbot solo responde con lo que ellos investigaron y revisaron con su maestra.</p>
+          <p>Cuando no sabe la respuesta, lo dice: "Pregúntale a tu maestra".</p>
+        </div>
+      </div>
+
+      <div class="pasos" aria-label="Cómo trabajamos">
+        <div class="paso"><div class="n">1</div><h3>Investigamos</h3><p>Buscamos información de nuestro tema con preguntas guía.</p></div>
+        <div class="paso"><div class="n">2</div><h3>Preguntamos</h3><p>Escribimos preguntas y respuestas con sus palabras clave.</p></div>
+        <div class="paso"><div class="n">3</div><h3>Diseñamos</h3><p>Creamos el robot, su historia y su cómic.</p></div>
+        <div class="paso"><div class="n">4</div><h3>Compartimos</h3><p>Presentamos nuestro chatbot a las familias.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aprendimos">
+    <div class="wrap">
+      <div class="titulo"><b></b><h2>Lo que hemos aprendido</h2></div>
+      <p class="intro">Estas son las ideas y herramientas que hemos trabajado en el taller.</p>
+      <div class="cards">
+
+        <article class="card">
+          <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/></svg></div>
+          <h3>Qué es la IA</h3>
+          <p>La inteligencia artificial es una herramienta que aprende de datos. Hay varios tipos, no solo la que crea textos o imágenes.</p>
+        </article>
+
+        <article class="card">
+          <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8"/><circle cx="12" cy="17" r=".6"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>Las preguntas mágicas</h3>
+          <p>Para investigar bien preguntamos: qué es, cómo funciona, para qué sirve y qué cosas no debemos hacer.</p>
+        </article>
+
+        <article class="card">
+          <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></div>
+          <h3>Cómo pedirle a la IA</h3>
+          <p>Un buen mensaje (prompt) dice qué queremos, para quién es y cómo lo queremos. Con frases cortas y claras sale mejor.</p>
+        </article>
+
+        <article class="card">
+          <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div>
+          <h3>Cuestionamos a la IA</h3>
+          <p>La IA puede equivocarse. Revisamos lo que responde, lo comparamos y lo confirmamos con un adulto.</p>
+        </article>
+
+        <article class="card">
+          <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Seguridad digital</h3>
+          <p>Aprendimos a cuidar nuestros datos, a elegir qué compartir y a pedir ayuda a un adulto de confianza.</p>
+          <div class="semaforo" aria-label="Semáforo de seguridad">
+            <span class="s-v">Verde</span><span class="s-a">Amarillo</span><span class="s-r">Rojo</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h18M12 4v16"/></svg></div>
+          <h3>Creamos con IA</h3>
+          <p>Diseñamos el robot de nuestro chatbot, lo convertimos en personaje de un cómic y probamos ideas como un videojuego de Halloween.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="evidencias" id="evidencias">
+    <div class="wrap">
+      <div class="titulo"><b></b><h2>Evidencias por mes</h2></div>
+      <p class="intro">Toca el mes para abrir la carpeta con los trabajos, fotos y proyectos de los alumnos.</p>
+      <div class="meses" id="meses"></div>
+      <p class="nota">Los meses con borde punteado todavía no tienen carpeta. Aparecerán aquí en cuanto se publiquen.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logos">
+    </div>
+    <div>
+      <p class="lema">Be <em>•</em> Think <em>•</em> Do <em>•</em> Share</p>
+      <p>Taller de Inteligencia Artificial · After School</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ENLACES DE EVIDENCIAS
+   Pega entre las comillas el link de la carpeta de cada mes
+   (Google Drive, OneDrive, etc.). Si lo dejas vacío, el botón
+   aparece como "Próximamente". Guarda el archivo y súbelo de
+   nuevo a GitHub para que se actualice el sitio.
+   ============================================================ */
+var EVIDENCIAS = [
+  { mes: "Agosto",     link: "" },
+  { mes: "Septiembre", link: "" },
+  { mes: "Octubre",    link: "" },
+  { mes: "Noviembre",  link: "" },
+  { mes: "Diciembre",  link: "" },
+  { mes: "Enero",      link: "" },
+  { mes: "Febrero",    link: "" },
+  { mes: "Marzo",      link: "" },
+  { mes: "Abril",      link: "" },
+  { mes: "Mayo",       link: "" },
+  { mes: "Junio",      link: "" },
+  { mes: "Julio",      link: "" }
+];
+
+(function () {
+  var cont = document.getElementById("meses");
+  EVIDENCIAS.forEach(function (e) {
+    var tiene = e.link && e.link.trim() !== "";
+    var el = document.createElement(tiene ? "a" : "div");
+    el.className = "mes" + (tiene ? "" : " vacio");
+    if (tiene) {
+      el.href = e.link.trim();
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+      el.setAttribute("aria-label", "Abrir evidencias de " + e.mes + " (se abre en otra pestaña)");
+    }
+    el.innerHTML = e.mes + "<small>" + (tiene ? "Ver evidencias" : "Próximamente") + "</small>";
+    cont.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>
