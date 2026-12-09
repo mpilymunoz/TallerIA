@@ -166,12 +166,15 @@
 
 <script>
 /* =========================================================
-   ENLACE DEL VIDEOJUEGO DE MAX
-   Pega aquí la dirección del juego entre las comillas, por ejemplo:
-   const URL_VIDEOJUEGO = "https://ejemplo.com/juego-de-max";
-   Si se queda vacío, el botón muestra un aviso de "muy pronto".
+   ENLACES (pega cada dirección entre las comillas)
+   Ejemplo:  const URL_PRESENTACION = "https://youtu.be/abc123";
+   - Presentación y cómic: si lo dejas vacío, se abre la versión
+     que ya viene dentro de este archivo (funciona sin internet).
+   - Videojuego: si lo dejas vacío, sale el aviso "muy pronto".
    ========================================================= */
-const URL_VIDEOJUEGO = "";
+const URL_PRESENTACION = "Charla con Max.html";
+const URL_COMIC = "Max y el misterio del chocolate.html";
+const URL_VIDEOJUEGO = "Max_la aventura.html";
 
 /* =========================================================
    DIAPOSITIVAS DE LA PRESENTACIÓN (puedes cambiar los textos)
@@ -330,6 +333,17 @@ if (URL_VIDEOJUEGO) { juego.href = URL_VIDEOJUEGO; }
 else {
   juego.addEventListener("click", e => { e.preventDefault(); modalJuego.classList.add("abierto"); });
 }
+/* Si hay enlace de video, el botón abre el video en otra pestaña */
+function usarEnlace(id, url){
+  if (!url) return;
+  const viejo = document.getElementById(id);
+  const a = document.createElement("a");
+  a.id = id; a.className = viejo.className; a.textContent = viejo.textContent;
+  a.href = url; a.target = "_blank"; a.rel = "noopener";
+  viejo.replaceWith(a);
+}
+usarEnlace("abrirPresentacion", URL_PRESENTACION);
+usarEnlace("abrirComic", URL_COMIC);
 document.getElementById("cerrarJuego").onclick = () => modalJuego.classList.remove("abierto");
 modalJuego.addEventListener("click", e => { if (e.target === modalJuego) modalJuego.classList.remove("abierto"); });
 </script>
