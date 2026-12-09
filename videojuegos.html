@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videojuegos de los alumnos · Taller de IA · After School COPÁN</title>
+<meta name="description" content="Videojuegos creados por los alumnos del Taller de IA de After School COPÁN con ayuda de la inteligencia artificial.">
+<link rel="icon" href="assets/logo-after-school.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --morado:#68247F;
+  --morado-oscuro:#4A1860;
+  --lila:#B299CC;
+  --lila-claro:#F3EDF8;
+  --naranja:#F6A21E;
+  --naranja-claro:#FFF3DC;
+  --rosa:#EC2688;
+  --verde:#2A9D00;
+  --cian:#0089B3;
+  --tinta:#2A1636;
+  --gris:#F7F7F7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.55;font-size:18px}
+h1,h2,h3{font-family:'Fredoka',sans-serif;margin:0;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:var(--morado);color:#fff;padding:10px 16px;z-index:10}
+.skip:focus{left:8px;top:8px}
+
+/* barra superior */
+.top{background:var(--gris);border-bottom:4px solid var(--naranja)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.top img{height:64px;width:auto;display:block}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:800;color:var(--morado);padding:10px 16px;border-radius:999px;font-size:17px}
+.nav a:hover,.nav a:focus-visible{background:var(--morado);color:#fff}
+
+
+/* encabezado de página */
+.etiqueta{display:inline-block;background:var(--naranja);color:var(--morado-oscuro);font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:2px;font-size:15px;padding:6px 16px;border-radius:999px;text-transform:uppercase}
+.pagina{background:var(--lila-claro);padding:56px 0 48px}
+.pagina h1{font-size:clamp(38px,5.5vw,60px);color:var(--morado);margin:16px 0 12px}
+.pagina h1 span{color:var(--tinta)}
+.pagina p{font-size:21px;max-width:760px;margin:0}
+.btn{display:inline-block;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;padding:12px 26px;border-radius:999px;border:3px solid var(--morado);cursor:pointer;transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}
+.btn.primario{background:var(--morado);color:#fff}
+.btn.secundario{background:#fff;color:var(--morado)}
+section{padding:56px 0}
+.avisos{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.aviso{background:#fff;border:3px solid var(--lila);border-radius:18px;padding:10px 18px;font-weight:800;font-size:16.5px;color:var(--morado-oscuro)}
+/* juegos */
+.juegos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.juego{background:#fff;border:3px solid var(--lila);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 rgba(104,36,127,.12)}
+.juego .img{height:170px;display:flex;align-items:center;justify-content:center;background:var(--morado);position:relative}
+.juego:nth-child(4n+2) .img{background:var(--cian)}
+.juego:nth-child(4n+3) .img{background:var(--rosa)}
+.juego:nth-child(4n) .img{background:var(--verde)}
+.juego .img img{width:100%;height:100%;object-fit:cover;display:block}
+.juego .img svg{width:76px;height:76px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.juego .cuerpo{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.juego h3{font-size:27px;color:var(--morado)}
+.juego .equipo{font-weight:800;font-size:15px;letter-spacing:.5px;color:#7a5200;text-transform:uppercase}
+.juego p{margin:0;font-size:17px}
+.juego .accion{margin-top:auto;padding-top:12px}
+.juego.vacio{border-style:dashed;box-shadow:none;background:#fff}
+.juego.vacio .img{background:var(--lila-claro)}
+.juego.vacio .img svg{stroke:var(--lila)}
+.juego.vacio h3{color:#6b5a78}
+.soon{display:inline-block;font-family:'Fredoka',sans-serif;font-weight:600;color:#6b5a78;border:3px dashed var(--lila);border-radius:999px;padding:10px 24px;font-size:18px}
+/* ventana de juego */
+dialog{border:0;border-radius:24px;padding:0;width:min(1100px,96vw);height:min(760px,92vh);overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(42,22,54,.45)}
+dialog::backdrop{background:rgba(42,22,54,.7)}
+.dlg{display:flex;flex-direction:column;height:100%}
+.dlg header{background:var(--morado);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.dlg header h2{font-size:24px;flex:1;min-width:140px}
+.dlg header a,.dlg header button{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;border-radius:999px;border:3px solid #fff;background:transparent;color:#fff;padding:6px 16px;cursor:pointer;text-decoration:none}
+.dlg header button{background:var(--naranja);border-color:var(--naranja);color:var(--morado-oscuro)}
+.dlg iframe{flex:1;border:0;width:100%;background:#fff}
+footer{background:var(--morado-oscuro);color:#fff;padding:44px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logos{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logos img{height:70px;width:auto;border-radius:14px;background:#fff;padding:6px}
+footer p{margin:0}
+.lema{font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;letter-spacing:1px}
+.lema em{font-style:normal;color:var(--naranja);padding:0 6px}
+@media (max-width:900px){.juegos{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){body{font-size:17px}.top img{height:48px}.nav a{padding:8px 12px;font-size:16px}.juegos{grid-template-columns:1fr}.pagina p{font-size:19px}dialog{width:100vw;height:100vh;border-radius:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/logo-copan.jpg" alt="Colegio COPÁN: Be, Think, Do, Share">
+    <nav class="nav" aria-label="Secciones">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#evidencias">Evidencias</a>
+      <a href="videojuegos.html" aria-current="page">Videojuegos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="pagina">
+    <div class="wrap">
+      <span class="etiqueta">Taller de IA</span>
+      <h1>Videojuegos <span>de nuestros alumnos</span></h1>
+      <p>Cada equipo imaginó su juego, le explicó a la inteligencia artificial cómo lo quería y lo fue mejorando paso a paso. Toca un juego para probarlo.</p>
+      <div class="avisos">
+        <span class="aviso">Hechos por niños con ayuda de su maestra</span>
+        <span class="aviso">Se juegan en el navegador, sin descargar nada</span>
+        <span class="aviso">No escribas datos personales</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="titulo"><b></b><h2>Nuestros juegos</h2></div>
+      <p class="intro">Funcionan en computadora, tableta y celular. Si un juego no responde, abre el enlace en otra pestaña.</p>
+      <div class="juegos" id="juegos"></div>
+      <p class="nota">Las tarjetas con borde punteado son juegos que todavía no se publican.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="ventana" aria-labelledby="vtitulo">
+  <div class="dlg">
+    <header>
+      <h2 id="vtitulo">Juego</h2>
+      <a id="vabrir" href="#" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
+      <button type="button" id="vcerrar">Cerrar</button>
+    </header>
+    <iframe id="vmarco" title="Videojuego" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups"></iframe>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="logos">
+      <img src="assets/logo-copan.jpg" alt="Colegio COPÁN">
+      <img src="assets/logo-after-school.jpg" alt="After School COPÁN">
+    </div>
+    <div>
+      <p class="lema">Be <em>•</em> Think <em>•</em> Do <em>•</em> Share</p>
+      <p>Taller de Inteligencia Artificial · After School COPÁN</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   VIDEOJUEGOS DE LOS ALUMNOS
+   Para cada juego llena estos datos entre las comillas:
+     titulo       nombre del juego
+     equipo       nombre del equipo (sin apellidos ni datos personales)
+     descripcion  una o dos frases sobre el juego
+     link         una de estas dos opciones:
+                  1) Un enlace completo: "https://..."  -> se abre en otra pestaña
+                  2) Un archivo HTML subido a este sitio: "juegos/mi-juego.html"
+                     -> se juega dentro de esta misma página
+     imagen       (opcional) captura del juego, por ejemplo "juegos/mi-juego.png"
+   Si "link" está vacío, la tarjeta aparece como "Próximamente".
+   Para agregar más juegos, copia una línea completa { ... }, y pégala
+   debajo de la última (con coma entre una y otra).
+   ============================================================ */
+var JUEGOS = [
+  { titulo: "Videojuego 1", equipo: "Equipo 1", descripcion: "", link: "", imagen: "" },
+  { titulo: "Videojuego 2", equipo: "Equipo 2", descripcion: "", link: "", imagen: "" },
+  { titulo: "Videojuego 3", equipo: "Equipo 3", descripcion: "", link: "", imagen: "" },
+  { titulo: "Videojuego 4", equipo: "Equipo 4", descripcion: "", link: "", imagen: "" },
+  { titulo: "Videojuego 5", equipo: "Equipo 5", descripcion: "", link: "", imagen: "" },
+  { titulo: "Videojuego 6", equipo: "Equipo 6", descripcion: "", link: "", imagen: "" }
+];
+
+(function () {
+  var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10v5M5.5 12.5h5"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/></svg>';
+  var cont = document.getElementById("juegos");
+  var dlg = document.getElementById("ventana");
+  var marco = document.getElementById("vmarco");
+
+  function crea(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
+
+  function abrirVentana(j, url) {
+    document.getElementById("vtitulo").textContent = j.titulo;
+    document.getElementById("vabrir").href = url;
+    marco.src = url;
+    if (dlg.showModal) { dlg.showModal(); } else { window.open(url, "_blank"); }
+  }
+  function cerrar() { dlg.close(); }
+  document.getElementById("vcerrar").addEventListener("click", cerrar);
+  dlg.addEventListener("close", function () { marco.src = "about:blank"; });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg) cerrar(); });
+
+  JUEGOS.forEach(function (j) {
+    var url = (j.link || "").trim();
+    var tiene = url !== "";
+    var card = crea("article", "juego" + (tiene ? "" : " vacio"));
+    var img = crea("div", "img");
+    if (tiene && j.imagen && j.imagen.trim() !== "") {
+      var im = crea("img"); im.src = j.imagen.trim(); im.alt = "Captura del juego " + j.titulo; img.appendChild(im);
+    } else { img.innerHTML = SVG; }
+    card.appendChild(img);
+
+    var cu = crea("div", "cuerpo");
+    if (j.equipo) cu.appendChild(crea("div", "equipo", j.equipo));
+    cu.appendChild(crea("h3", "", j.titulo));
+    if (tiene && j.descripcion) cu.appendChild(crea("p", "", j.descripcion));
+    var ac = crea("div", "accion");
+    if (!tiene) {
+      ac.appendChild(crea("span", "soon", "Próximamente"));
+    } else if (/^https?:\/\//i.test(url)) {
+      var a = crea("a", "btn primario", "Jugar");
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", "Jugar " + j.titulo + " (se abre en otra pestaña)");
+      ac.appendChild(a);
+    } else {
+      var b = crea("button", "btn primario", "Jugar");
+      b.type = "button";
+      b.setAttribute("aria-label", "Jugar " + j.titulo);
+      b.addEventListener("click", function () { abrirVentana(j, url); });
+      ac.appendChild(b);
+    }
+    cu.appendChild(ac);
+    card.appendChild(cu);
+    cont.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
